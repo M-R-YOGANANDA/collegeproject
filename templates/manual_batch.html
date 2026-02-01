@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manual Batch Creation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Create Batch Manually</h1>
+
+    <form method="POST" action="/create_manual_batch">
+
+        <label>Batch Name</label>
+        <input type="text" name="batch_name" required>
+
+        <div class="card">
+            <h3>Select Students</h3>
+
+            <table>
+                <tr>
+                    <th>Select</th>
+                    <th>Roll No</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                </tr>
+
+                {% for s in students %}
+                <tr>
+                    <td>
+                        <input type="checkbox" name="students" value="{{ s.student_id }}">
+                    </td>
+                    <td>{{ s.roll_no }}</td>
+                    <td>{{ s.name }}</td>
+                    <td>{{ s.department }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+
+        <button type="submit">Create Batch</button>
+        <a href="/" class="back-btn">Cancel</a>
+    </form>
+</div>
+
+</body>
+</html>
+

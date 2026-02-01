@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - CPC Polytechnic Mysuru</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f7fa;
+    display: flex;
+    min-height: 100vh;
+    color: #1a3a5c;
+}
+
+/* ==================== SIDEBAR ==================== */
+.sidebar {
+    width: 250px;
+    background: #1a3a5c;
+    color: white;
+    padding: 20px 0;
+    position: fixed;
+    left: 0;
+    top: 60px;
+    height: calc(100vh - 60px);
+    overflow-y: auto;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-content {
+    flex: 1;
+}
+
+.sidebar h3 {
+    padding: 20px 20px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #7a8a9a;
+    letter-spacing: 1px;
+}
+
+.nav-item {
+    padding: 12px 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+}
+
+.nav-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.nav-item.active {
+    background: rgba(16, 185, 129, 0.2);
+    border-left-color: #10b981;
+    color: #10b981;
+}
+
+.nav-icon {
+    font-size: 18px;
+}
+
+.sidebar-logout {
+    padding: 15px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: auto;
+}
+
+.logout-btn {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    justify-content: center;
+}
+
+.logout-btn:hover {
+    background: #b91c1c;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+}
+
+/* ==================== TOP HEADER ==================== */
+.header {
+    background: #1a3a5c;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+}
+
+.header-left h1 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.admin-label {
+    font-size: 13px;
+    color: #b3bcc9;
+}
+
+/* ==================== MAIN CONTENT ==================== */
+.main-content {
+    margin-left: 250px;
+    margin-top: 60px;
+    padding: 30px;
+    flex: 1;
+    width: calc(100% - 250px);
+}
+
+.page-title {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #1a3a5c;
+}
+
+.page-subtitle {
+    font-size: 14px;
+    color: #7a8a9a;
+    margin-bottom: 30px;
+}
+
+.content-section {
+    display: none;
+}
+
+.content-section.active {
+    display: block;
+}
+
+/* ==================== DASHBOARD CARDS ==================== */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.dashboard-card {
+    background: white;
+    padding: 24px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    border-top: 4px solid #10b981;
+}
+
+.dashboard-card:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.card-label {
+    font-size: 12px;
+    color: #7a8a9a;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+}
+
+.card-value {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1a3a5c;
+}
+
+.card-subtext {
+    font-size: 12px;
+    color: #b3bcc9;
+    margin-top: 8px;
+}
+
+/* ==================== SYSTEM CONTROLS ==================== */
+.control-panel {
+    background: white;
+    padding: 24px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    margin-bottom: 20px;
+}
+
+.control-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid #e0e6ed;
+}
+
+.control-item:last-child {
+    border-bottom: none;
+}
+
+.control-label {
+    display: flex;
+    flex-direction: column;
+}
+
+.control-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a3a5c;
+    margin-bottom: 4px;
+}
+
+.control-description {
+    font-size: 12px;
+    color: #7a8a9a;
+}
+
+/* ==================== TOGGLE SWITCH ==================== */
+.toggle-switch {
+    position: relative;
+    width: 50px;
+    height: 28px;
+    background: #e0e6ed;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 2px;
+}
+
+.toggle-switch.enabled {
+    background: #10b981;
+}
+
+.toggle-switch .slider {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 24px;
+    height: 24px;
+    background: white;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.toggle-switch.enabled .slider {
+    left: 24px;
+}
+
+.toggle-switch.maintenance-toggle.enabled {
+    background: #dc2626;
+}
+
+/* ==================== PERMISSION TABLE ==================== */
+.permissions-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.permissions-table thead {
+    background: #f5f7fa;
+    border-bottom: 2px solid #e0e6ed;
+}
+
+.permissions-table th {
+    padding: 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 13px;
+    color: #1a3a5c;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.permissions-table td {
+    padding: 16px;
+    border-bottom: 1px solid #e0e6ed;
+    font-size: 13px;
+}
+
+.permissions-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.permissions-table tbody tr:hover {
+    background: #f9fbfd;
+}
+
+.permission-name {
+    font-weight: 600;
+    color: #1a3a5c;
+}
+
+.permission-description {
+    color: #7a8a9a;
+    font-size: 12px;
+}
+
+.info-icon {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    background: #10b981;
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 18px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: help;
+    margin-left: 6px;
+    position: relative;
+}
+
+.info-icon:hover::after {
+    content: attr(data-info);
+    position: absolute;
+    bottom: 125%;
+    left: -100px;
+    background: #1a3a5c;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    white-space: nowrap;
+    font-size: 11px;
+    z-index: 500;
+}
+
+/* ==================== BACKUP & RECOVERY ==================== */
+.backup-section {
+    background: white;
+    padding: 24px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    margin-bottom: 20px;
+}
+
+.backup-section h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a3a5c;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #e0e6ed;
+}
+
+.backup-controls {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.backup-select {
+    padding: 10px 14px;
+    border: 2px solid #e0e6ed;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #1a3a5c;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.backup-select:focus {
+    outline: none;
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+.file-input-wrapper {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+}
+
+.file-input-wrapper input[type="file"] {
+    position: absolute;
+    left: -9999px;
+}
+
+.file-input-label {
+    padding: 10px 14px;
+    border: 2px solid #e0e6ed;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    color: #1a3a5c;
+    background: white;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.file-input-label:hover {
+    border-color: #10b981;
+    background: #f0fdf9;
+}
+
+.backup-status {
+    font-size: 12px;
+    color: #047857;
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: #ecfdf5;
+    border-left: 4px solid #10b981;
+    border-radius: 4px;
+    display: none;
+}
+
+.backup-status.show {
+    display: block;
+}
+
+.backup-warning {
+    font-size: 12px;
+    color: #991b1b;
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: #fef2f2;
+    border-left: 4px solid #dc2626;
+    border-radius: 4px;
+    display: none;
+}
+
+.backup-warning.show {
+    display: block;
+}
+
+/* ==================== STATUS INDICATORS ==================== */
+.status-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.status-item {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.status-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #10b981;
+    animation: pulse 2s infinite;
+}
+
+.status-indicator.offline {
+    background: #dc2626;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.status-content {
+    flex: 1;
+}
+
+.status-label {
+    font-size: 12px;
+    color: #7a8a9a;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.status-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a3a5c;
+}
+
+/* ==================== BUTTONS ==================== */
+.btn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-primary {
+    background: #10b981;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #059669;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.btn-danger {
+    background: #dc2626;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #b91c1c;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+}
+
+.btn-secondary {
+    background: #e0e6ed;
+    color: #1a3a5c;
+}
+
+.btn-secondary:hover {
+    background: #d0dce8;
+    transform: translateY(-2px);
+}
+
+.maintenance-warning {
+    margin-top: 20px;
+    padding: 15px 16px;
+    background: #fef2f2;
+    border-left: 4px solid #dc2626;
+    border-radius: 4px;
+    color: #991b1b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ==================== MODAL ==================== */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-header {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1a3a5c;
+    margin-bottom: 12px;
+}
+
+.modal-body {
+    font-size: 14px;
+    color: #7a8a9a;
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+.modal-footer {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 0;
+        overflow: hidden;
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .status-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header-right {
+        gap: 10px;
+    }
+
+    .admin-label {
+        display: none;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- ==================== HEADER ==================== -->
+    <div class="header">
+        <div class="header-left">
+            <h1>CPC Polytechnic Mysuru – Admin Panel</h1>
+        </div>
+        <div class="header-right">
+            {# show the logged-in user's name when available #}
+            {% if current_user %}
+                <span class="admin-label">Logged in as {{ current_user.name }} – <span id="adminName">{{ current_user.name }}</span></span>
+            {% else %}
+                <span class="admin-label">Logged in as Admin – <span id="adminName">Administrator</span></span>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- ==================== SIDEBAR ==================== -->
+    <div class="sidebar">
+        <div class="sidebar-content">
+            <h3>Navigation</h3>
+            <div class="nav-item active" onclick="switchSection('dashboard', this)">
+                <span class="nav-icon">📊</span>
+                <span>Dashboard</span>
+            </div>
+            <div class="nav-item" onclick="switchSection('system-controls', this)">
+                <span class="nav-icon">⚙️</span>
+                <span>System Controls</span>
+            </div>
+            <div class="nav-item" onclick="switchSection('report-downloads', this)">
+                <span class="nav-icon">📥</span>
+                <span>Report Downloads</span>
+            </div>
+            <div class="nav-item" onclick="switchSection('backup-recovery', this)">
+                <span class="nav-icon">💾</span>
+                <span>Data Backup & Recovery</span>
+            </div>
+        </div>
+        <div class="sidebar-logout">
+            <!-- Create User button added before logout -->
+            <a class="btn btn-primary" href="{{ url_for('admin.create_user') }}" style="display:block; margin-bottom:12px; text-align:center; text-decoration:none;">
+                <span>➕</span>
+                <span style="margin-left:8px;">Create User</span>
+            </a>
+
+            <button class="logout-btn" onclick="handleLogout()">
+                <span>🚪</span>
+                <span>Logout</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <div class="main-content">
+        
+        <!-- ========== DASHBOARD ========== -->
+        <div id="dashboard" class="content-section active">
+            <h2 class="page-title">Dashboard</h2>
+            <p class="page-subtitle">System Overview & Quick Stats</p>
+            
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <div class="card-label">Total HODs</div>
+                    <div class="card-value">{{ hod_count }}</div>
+                    <div class="card-subtext">Head of departments</div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <div class="card-label">Students Registered in the System</div>
+                    <div class="card-value">{{ students_count }}</div>
+                    <div class="card-subtext">Total enrolled students</div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <div class="card-label">Teaching Staff Registered</div>
+                    <div class="card-value">{{ staff_count }}</div>
+                    <div class="card-subtext">Faculty members</div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <div class="card-label">Total Branches</div>
+                    <div class="card-value">{{ branch_count }}</div>
+                    <div class="card-subtext">Academic departments</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== SYSTEM CONTROLS ========== -->
+        <div id="system-controls" class="content-section">
+            <h2 class="page-title">System Controls</h2>
+            <p class="page-subtitle">Enable or disable major system modules</p>
+            
+            <div class="control-panel">
+                <div class="control-item">
+                    <div class="control-label">
+                        <div class="control-name">Attendance Module</div>
+                        <div class="control-description">Allow entry and management of attendance records</div>
+                    </div>
+                    <button class="toggle-switch enabled" onclick="toggleModule(this, 'Attendance Module')">
+                        <div class="slider"></div>
+                    </button>
+                </div>
+
+                <div class="control-item">
+                    <div class="control-label">
+                        <div class="control-name">CIE Module</div>
+                        <div class="control-description">Enable CIE marks entry and evaluation</div>
+                    </div>
+                    <button class="toggle-switch enabled" onclick="toggleModule(this, 'CIE Module')">
+                        <div class="slider"></div>
+                    </button>
+                </div>
+
+                <div class="control-item">
+                    <div class="control-label">
+                        <div class="control-name">Reports Module</div>
+                        <div class="control-description">Allow generation and download of reports</div>
+                    </div>
+                    <button class="toggle-switch enabled" onclick="toggleModule(this, 'Reports Module')">
+                        <div class="slider"></div>
+                    </button>
+                </div>
+
+                <div class="control-item">
+                    <div class="control-label">
+                        <div class="control-name">Maintenance Mode</div>
+                        <div class="control-description">Restrict user access for system maintenance</div>
+                    </div>
+                    <button id="maintenanceToggle" class="toggle-switch maintenance-toggle" onclick="toggleMaintenance(this)">
+                            <div class="slider"></div>
+                        </button>
+                </div>
+            </div>
+
+            <div id="maintenanceWarning" class="maintenance-warning" style="display: none;">
+                <strong>⚠️ Warning:</strong> System is under maintenance. User actions are restricted.
+            </div>
+        </div>
+
+        <!-- ========== REPORT DOWNLOADS ========== -->
+        <div id="report-downloads" class="content-section">
+            <h2 class="page-title">Report Downloads</h2>
+            <p class="page-subtitle">Generate and download academic reports</p>
+            
+            <div class="control-panel">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 24px;">
+                    <div>
+                        <label style="display: block; font-size: 13px; font-weight: 600; color: #1a3a5c; margin-bottom: 8px;">Report Type</label>
+                        <select class="backup-select" id="reportTypeSelect">
+                            <option value="">Select Report Type</option>
+                            <option value="attendance">Attendance Report</option>
+                            <option value="cie">CIE Report</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label style="display: block; font-size: 13px; font-weight: 600; color: #1a3a5c; margin-bottom: 8px;">Year</label>
+                        <select class="backup-select" id="yearSelect">
+                            <option value="">Select Year</option>
+                            <option value="2024">2023-2024</option>
+                            <option value="2025">2024-2025</option>
+                            <option value="2026">2025-2026</option>
+                            <option value="2027">2026-2027</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label style="display: block; font-size: 13px; font-weight: 600; color: #1a3a5c; margin-bottom: 8px;">Branch</label>
+                        <select class="backup-select" id="branchSelect">
+                            <option value="">Select Branch</option>
+                            <option value="cse">Computer Science & Engineering</option>
+                            <option value="ece">Electronics & Communication</option>
+                            <option value="eee">Electrical & Electronics</option>
+                            <option value="civil">Civil Engineering</option>
+                            <option value="mech">Mechanical Engineering</option>
+                            <option value="auto">Automobile Engineering</option>
+                            <option value="aero">Aeronautical Engineering</option>
+                            <option value="biotech">Biotechnology</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label style="display: block; font-size: 13px; font-weight: 600; color: #1a3a5c; margin-bottom: 8px;">Semester</label>
+                        <select class="backup-select" id="semesterSelect">
+                            <option value="">Select Semester</option>
+                            <option value="1">1st Semester</option>
+                            <option value="2">2nd Semester</option>
+                            <option value="3">3rd Semester</option>
+                            <option value="4">4th Semester</option>
+                            <option value="5">5th Semester</option>
+                            <option value="6">6th Semester</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="border-top: 1px solid #e0e6ed; padding-top: 20px;">
+                    <button class="btn btn-primary" onclick="handleReportDownload()">
+                        <span>📥</span>
+                        <span>Download Report</span>
+                    </button>
+                </div>
+
+                <div id="reportStatus" class="backup-status" style="margin-top: 12px; display: none;"></div>
+            </div>
+        </div>
+
+
+
+        <!-- ========== DATA BACKUP & RECOVERY ========== -->
+        <div id="backup-recovery" class="content-section">
+            <h2 class="page-title">Data Backup & Recovery</h2>
+            <p class="page-subtitle">System safety and reliability control</p>
+            
+            <!-- Manual Backup -->
+            <div class="backup-section">
+                <h3>Manual Backup</h3>
+                <div class="backup-controls">
+                    <button class="btn btn-primary" onclick="handleManualBackup()">
+                        <span>💾</span>
+                        <span>Backup Now</span>
+                    </button>
+                </div>
+                <div id="backupStatus" class="backup-status">✓ Backup completed successfully</div>
+            </div>
+
+            <!-- Scheduled Backup -->
+            <div class="backup-section">
+                <h3>Scheduled Backup</h3>
+                <div class="backup-controls">
+                    <select class="backup-select" id="scheduleSelect">
+                        <option value="daily">Daily</option>
+                        <option value="weekly">Weekly</option>
+                        <option value="monthly" selected>Monthly</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="handleScheduleBackup()">
+                        <span>⏰</span>
+                        <span>Save Schedule</span>
+                    </button>
+                </div>
+                <div id="scheduleStatus" class="backup-status" style="margin-top: 12px; display: none;"></div>
+            </div>
+
+            <!-- Restore Backup -->
+            <div class="backup-section">
+                <h3>Restore Backup</h3>
+                <div class="backup-controls">
+                    <div class="file-input-wrapper">
+                        <input type="file" id="backupFile" accept=".bak,.zip,.sql">
+                        <label for="backupFile" class="file-input-label">📁 Select Backup File</label>
+                    </div>
+                </div>
+                <div class="backup-warning">⚠️ Restore operation is restricted for safety reasons.</div>
+            </div>
+        </div>
+
+
+    </div>
+
+    <!-- ==================== MODAL ==================== -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header" id="modalHeader"></div>
+            <div class="modal-body" id="modalBody"></div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeConfirmModal()">Cancel</button>
+                <button class="btn btn-danger" id="modalConfirmBtn" onclick="handleModalConfirm()">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentModal = null;
+        let moduleToToggle = null;
+
+        // ==================== NAVIGATION ====================
+        function switchSection(sectionId, element) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => section.classList.remove('active'));
+
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+
+            // Update active nav item
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        // ==================== REPORT DOWNLOAD ====================
+        function handleReportDownload() {
+            const reportType = document.getElementById('reportTypeSelect').value;
+            const year = document.getElementById('yearSelect').value;
+            const branch = document.getElementById('branchSelect').value;
+            const semester = document.getElementById('semesterSelect').value;
+
+            if (!reportType || !year || !branch || !semester) {
+                alert('Please select Report Type, Year, Branch, and Semester before downloading.');
+                return;
+            }
+
+            const reportTypeNames = {
+                'attendance': 'Attendance Report',
+                'cie': 'CIE Report'
+            };
+
+            const branchNames = {
+                'cse': 'Computer Science & Engineering',
+                'ece': 'Electronics & Communication',
+                'eee': 'Electrical & Electronics',
+                'civil': 'Civil Engineering',
+                'mech': 'Mechanical Engineering',
+                'auto': 'Automobile Engineering',
+                'aero': 'Aeronautical Engineering',
+                'biotech': 'Biotechnology'
+            };
+
+            const reportStatus = document.getElementById('reportStatus');
+            reportStatus.textContent = `✓ ${reportTypeNames[reportType]} generated: ${branchNames[branch]} - ${semester} Semester (${year})`;
+            reportStatus.style.display = 'block';
+
+            setTimeout(() => {
+                reportStatus.style.display = 'none';
+            }, 3000);
+        }
+
+        // ==================== MODULE TOGGLE ====================
+        function toggleModule(button, moduleName) {
+            const isEnabled = button.classList.contains('enabled');
+            const action = isEnabled ? 'disable' : 'enable';
+            
+            moduleToToggle = button;
+            openConfirmModal(
+                'module-toggle',
+                `${action.charAt(0).toUpperCase() + action.slice(1)} ${moduleName}?`,
+                `Are you sure you want to ${action} this feature?`
+            );
+        }
+
+        // ==================== REPORT TOGGLE ====================
+        function toggleReport(button, reportName) {
+            const isEnabled = button.classList.contains('enabled');
+            const action = isEnabled ? 'disable' : 'enable';
+            
+            moduleToToggle = button;
+            openConfirmModal(
+                'report-toggle',
+                `${action.charAt(0).toUpperCase() + action.slice(1)} ${reportName}?`,
+                `Are you sure you want to ${action} this feature?`
+            );
+        }
+
+        // ==================== BACKUP FUNCTIONS ====================
+        function handleManualBackup() {
+            const status = document.getElementById('backupStatus');
+            status.classList.add('show');
+            setTimeout(() => {
+                status.classList.remove('show');
+            }, 3000);
+        }
+
+        function handleScheduleBackup() {
+            const schedule = document.getElementById('scheduleSelect').value;
+            const scheduleStatus = document.getElementById('scheduleStatus');
+            scheduleStatus.textContent = `✓ Backup schedule set to ${schedule.charAt(0).toUpperCase() + schedule.slice(1)}`;
+            scheduleStatus.style.display = 'block';
+            setTimeout(() => {
+                scheduleStatus.style.display = 'none';
+            }, 3000);
+        }
+
+        // ==================== MODAL FUNCTIONS ====================
+        function openConfirmModal(type, header, body) {
+            currentModal = type;
+            document.getElementById('modalHeader').textContent = header;
+            document.getElementById('modalBody').textContent = body;
+            document.getElementById('confirmModal').classList.add('active');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').classList.remove('active');
+            currentModal = null;
+            moduleToToggle = null;
+        }
+
+        function handleModalConfirm() {
+            switch(currentModal) {
+                case 'module-toggle':
+                    if (moduleToToggle) {
+                        moduleToToggle.classList.toggle('enabled');
+
+                        // If this was the maintenance toggle, call backend to persist
+                        if (moduleToToggle.id === 'maintenanceToggle') {
+                            const enabled = moduleToToggle.classList.contains('enabled');
+                            persistMaintenance(enabled).catch(err => console.error('Failed to persist maintenance state', err));
+                        }
+
+                        // Show maintenance warning if Maintenance Mode is enabled
+                        if (moduleToToggle.previousElementSibling.textContent.includes('Maintenance Mode')) {
+                            const maintenanceWarning = document.getElementById('maintenanceWarning');
+                            if (moduleToToggle.classList.contains('enabled')) {
+                                maintenanceWarning.style.display = 'block';
+                            } else {
+                                maintenanceWarning.style.display = 'none';
+                            }
+                        }
+                    }
+                    break;
+                case 'report-toggle':
+                    if (moduleToToggle) {
+                        moduleToToggle.classList.toggle('enabled');
+                    }
+                    break;
+            }
+            closeConfirmModal();
+        }
+
+        // POST to backend to set maintenance mode
+        async function persistMaintenance(enabled) {
+            const resp = await fetch("{{ url_for('admin.set_maintenance') }}", {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ enabled: !!enabled })
+            });
+            if (!resp.ok) throw new Error('Request failed');
+        }
+
+        function toggleMaintenance(button) {
+            moduleToToggle = button;
+            const isEnabled = button.classList.contains('enabled');
+            const action = isEnabled ? 'disable' : 'enable';
+            openConfirmModal('module-toggle', `${action.charAt(0).toUpperCase() + action.slice(1)} Maintenance Mode?`, `Are you sure you want to ${action} maintenance mode?`);
+        }
+
+        // ==================== LOGOUT ====================
+        function handleLogout() {
+            if (confirm('Are you sure you want to logout?')) {
+                // call the Flask logout route which clears the session and redirects to the login page
+                window.location.href = "{{ url_for('auth.logout') }}";
+            }
+        }
+
+        // ==================== CLOSE MODAL ON ESCAPE ====================
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeConfirmModal();
+            }
+        });
+
+        // ==================== CLOSE MODAL ON OUTSIDE CLICK ====================
+        document.getElementById('confirmModal').addEventListener('click', function(event) {
+            if (event.target === this) {
+                closeConfirmModal();
+            }
+        });
+    </script>
+</body>
+</html>

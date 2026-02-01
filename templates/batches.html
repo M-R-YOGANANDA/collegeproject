@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Batch Allocation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Batch Allocation</h1>
+
+    <table>
+        <tr>
+            <th>Roll No</th>
+            <th>Name</th>
+            <th>Batch</th>
+            <th>Move</th>
+            <th>Remove</th>
+        </tr>
+
+        {% for row in data %}
+        <tr>
+            <td>{{ row.roll_no }}</td>
+            <td>{{ row.name }}</td>
+            <td>{{ row.batch_name }}</td>
+
+            <!-- MOVE STUDENT -->
+            <td>
+                <form method="POST" action="/move_student">
+                    <input type="hidden" name="student_id" value="{{ row.student_id }}">
+                    <select name="batch_id" required>
+                        {% for b in batches %}
+                            {% if b.batch_id != row.batch_id %}
+                                <option value="{{ b.batch_id }}">{{ b.batch_name }}</option>
+                            {% endif %}
+                        {% endfor %}
+                    </select>
+                    <button type="submit">Move</button>
+                </form>
+            </td>
+
+            <!-- REMOVE STUDENT -->
+            <td>
+                <form method="POST" action="/remove_student/{{ row.student_id }}">
+                    <button type="submit">Remove</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="/" class="back-btn">← Back</a>
+</div>
+
+</body>
+</html>

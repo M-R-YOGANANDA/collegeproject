@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#f5f7fa,#c3cfe2);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.login-container {
+    width:100%;
+    max-width:420px;
+    background:white;
+    border-radius:12px;
+    box-shadow:0 10px 40px rgba(0,0,0,0.1);
+    padding:60px 40px;
+    animation:slideUp .5s ease-out;
+}
+
+@keyframes slideUp {
+    from {opacity:0; transform:translateY(30px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+.header {text-align:center; margin-bottom:40px;}
+
+.logo {
+    width:80px; height:80px;
+    margin:0 auto 20px;
+    background:#1a3a5c;
+    border-radius:8px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:32px;
+}
+
+.system-title {font-size:24px; font-weight:600; color:#1a3a5c;}
+.subtitle {font-size:13px; color:#7a8a9a;}
+
+.form-group {margin-bottom:24px;}
+label {font-size:14px; font-weight:500; color:#1a3a5c;}
+
+input {
+    width:100%;
+    padding:12px 16px;
+    border:2px solid #e0e6ed;
+    border-radius:6px;
+    background:#f9fbfd;
+}
+
+input:focus {
+    outline:none;
+    border-color:#10b981;
+    background:white;
+}
+
+.password-toggle {
+    position:absolute;
+    right:14px;
+    top:50%;
+    transform:translateY(-50%);
+    background:none;
+    border:none;
+    cursor:pointer;
+}
+
+.input-wrapper {position:relative;}
+
+.error-message {
+    font-size:12px;
+    color:#dc2626;
+    display:none;
+}
+
+.error-message.show {display:block;}
+
+input.invalid {
+    border-color:#dc2626;
+    background:#fef2f2;
+}
+
+.login-btn {
+    width:100%;
+    padding:12px;
+    font-weight:600;
+    color:white;
+    background:#1a3a5c;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.login-btn:disabled {opacity:.8;}
+
+.spinner {
+    width:16px;
+    height:16px;
+    border:2px solid rgba(255,255,255,.3);
+    border-top:2px solid white;
+    border-radius:50%;
+    animation:spin .8s linear infinite;
+    display:none;
+}
+
+.spinner.show {display:inline-block;}
+
+@keyframes spin {
+    0%{transform:rotate(0);}
+    100%{transform:rotate(360deg);}
+}
+
+.success-message {
+    display:none;
+    padding:12px;
+    background:#ecfdf5;
+    border:2px solid #10b981;
+    border-radius:6px;
+    color:#047857;
+    margin-bottom:20px;
+    text-align:center;
+}
+
+.flash-alert {
+    padding:12px;
+    border-radius:6px;
+    margin-bottom:20px;
+    color:#7f1d1d;
+    background:#fee2e2;
+    border:1px solid #fecaca;
+    text-align:center;
+}
+.flash-alert.success {
+    color:#065f46;
+    background:#ecfdf5;
+    border:1px solid #bbf7d0;
+}
+
+.success-message.show {display:block;}
+
+.footer {
+    text-align:center;
+    margin-top:30px;
+    font-size:12px;
+    color:#7a8a9a;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="login-container">
+
+<div class="header">
+<div class="logo">🏛️</div>
+<h1 class="system-title">Academic Data Management System</h1>
+<p class="subtitle">Secure Role-Based Access</p>
+</div>
+
+    {%- with messages = get_flashed_messages(with_categories=true) -%}
+    {%- if messages -%}
+        {% for category, message in messages %}
+            <div class="flash-alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {%- endif -%}
+    {%- endwith -%}
+
+    {# If the view passed an `error` variable, show it and clear inputs #}
+    {% if error %}
+        <div class="flash-alert">{{ error }}</div>
+        <script>
+            // Use DOMContentLoaded to ensure elements exist. Use tojson to safely
+            // pass the error text into JS.
+            document.addEventListener('DOMContentLoaded', function() {
+                try {
+                    const err = {{ error|tojson }};
+                    // clear form inputs
+                    const e = document.getElementById('email');
+                    const p = document.getElementById('password');
+                    if (e) e.value = '';
+                    if (p) p.value = '';
+                    // show browser alert for immediate feedback
+                    alert(err);
+                } catch (ex) {
+                    // fail silently if something goes wrong
+                    console.error('Error displaying login message', ex);
+                }
+            });
+        </script>
+    {% endif %}
+
+<div class="success-message" id="successMessage">
+Authenticating…
+</div>
+
+<form id="loginForm" method="POST">
+
+<div class="form-group">
+<label>Email</label>
+<div class="input-wrapper">
+<input type="email" id="email" name="email" required>
+</div>
+<div class="error-message" id="emailError"></div>
+</div>
+
+<div class="form-group">
+<label>Password</label>
+<div class="input-wrapper">
+<input type="password" id="password" name="password" required>
+<button type="button" class="password-toggle" id="toggle">👁️</button>
+</div>
+<div class="error-message" id="passwordError"></div>
+</div>
+
+<button type="submit" class="login-btn" id="loginBtn">
+<span class="spinner" id="spinner"></span>
+<span>Login</span>
+</button>
+
+</form>
+
+<div class="footer">
+Authorized users only
+</div>
+
+</div>
+
+<script>
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+const toggle = document.getElementById("toggle");
+const form = document.getElementById("loginForm");
+const spinner = document.getElementById("spinner");
+const success = document.getElementById("successMessage");
+const emailError = document.getElementById("emailError");
+const passError = document.getElementById("passwordError");
+
+toggle.onclick = () => {
+    password.type = password.type === "password" ? "text" : "password";
+    toggle.textContent = password.type === "password" ? "👁️" : "🙈";
+};
+
+form.addEventListener("submit", function(e) {
+    let valid = true;
+
+    emailError.textContent = "";
+    passError.textContent = "";
+    email.classList.remove("invalid");
+    password.classList.remove("invalid");
+
+    if (!email.value.trim()) {
+        emailError.textContent = "Email required";
+        emailError.classList.add("show");
+        email.classList.add("invalid");
+        valid = false;
+    }
+
+    if (!password.value.trim()) {
+        passError.textContent = "Password required";
+        passError.classList.add("show");
+        password.classList.add("invalid");
+        valid = false;
+    }
+
+    if (!valid) e.preventDefault();
+
+    if (valid) {
+        spinner.classList.add("show");
+        success.classList.add("show");
+    }
+});
+</script>
+
+</body>
+</html>

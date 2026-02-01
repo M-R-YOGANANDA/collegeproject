@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create User</title>
+    <style>
+    /* Inline styling — keep self-contained per request, matching login page look */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg,#f5f7fa,#c3cfe2);
+        min-height:100vh;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        padding:20px;
+    }
+    .card {
+        width:100%;
+        max-width:520px;
+        background:white;
+        border-radius:12px;
+        box-shadow:0 10px 40px rgba(0,0,0,0.08);
+        padding:40px 36px;
+        animation:slideUp .45s ease-out;
+    }
+    @keyframes slideUp { from{opacity:0; transform:translateY(20px)} to{opacity:1; transform:translateY(0)} }
+    .header { text-align:center; margin-bottom:20px }
+    .logo { width:64px; height:64px; margin:0 auto 12px; background:#1a3a5c; border-radius:8px; display:flex; align-items:center; justify-content:center; color:white; font-size:28px }
+    h1 { font-size:20px; color:#1a3a5c; margin-bottom:6px }
+    .subtitle { font-size:13px; color:#7a8a9a }
+
+    form { margin-top:18px }
+    .form-group { margin-bottom:18px }
+    label { display:block; font-size:13px; font-weight:600; color:#1a3a5c; margin-bottom:8px }
+    input, select { width:100%; padding:12px 14px; border:2px solid #e0e6ed; border-radius:8px; background:#f9fbfd }
+    input:focus, select:focus { outline:none; border-color:#10b981; background:white }
+    .row { display:flex; gap:12px }
+    .col { flex:1 }
+    .btn { width:100%; padding:12px; background:#1a3a5c; color:white; border:none; border-radius:8px; font-weight:700; cursor:pointer }
+    .hint { font-size:12px; color:#7a8a9a; margin-top:8px }
+    .back { display:inline-block; margin-top:16px; color:#1a3a5c; text-decoration:none }
+    .error-alert { padding:12px; border-radius:8px; margin-bottom:12px; background:#fee2e2; color:#7f1d1d; border:1px solid #fecaca }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="header">
+        <div class="logo">🏛️</div>
+        <h1>Create User</h1>
+        <p class="subtitle">Add a new user and assign role</p>
+    </div>
+
+    {%- if error -%}
+        <div class="error-alert">{{ error }}</div>
+    {%- endif -%}
+
+    <form method="POST" action="/admin/create-user" id="createUserForm">
+
+        <div class="form-group">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" placeholder="Dr. John Smith" required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@college.edu" required>
+        </div>
+
+        <div class="form-group row">
+            <div class="col">
+                <label for="role">Role</label>
+                <select id="role" name="role" required>
+                    <option value="">Select role</option>
+                    {%- if roles -%}
+                        {%- for r in roles -%}
+                            <option value="{{ r.role_name }}">{{ r.role_name|capitalize }}</option>
+                        {%- endfor -%}
+                    {%- else -%}
+                        <option value="admin">Admin</option>
+                        <option value="hod">HOD</option>
+                        <option value="staff">Staff</option>
+                        <option value="student">Student</option>
+                    {%- endif -%}
+                </select>
+            </div>
+
+            <div class="col">
+                <label for="department">Department</label>
+                <input type="text" id="department" name="department" placeholder="e.g. CSE">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter a secure password" required>
+        </div>
+
+        <div class="form-group">
+            <label for="confirm_password">Confirm Password</label>
+            <input type="password" id="confirm_password" name="confirm_password" placeholder="Re-enter password" required>
+        </div>
+
+        <div class="form-group">
+            <button type="submit" class="btn">Create User</button>
+        </div>
+
+    </form>
+
+    <a class="back" href="/admin">⬅ Back to Admin Dashboard</a>
+
+    <script>
+    // simple client-side validation to match login UX
+    document.getElementById('createUserForm').addEventListener('submit', function(e){
+        const pwd = document.getElementById('password');
+        const cpwd = document.getElementById('confirm_password');
+        if (pwd.value.trim() === '' || cpwd.value.trim() === '') {
+            alert('Please enter and confirm the password.');
+            e.preventDefault();
+            return;
+        }
+        if (pwd.value !== cpwd.value) {
+            alert('Passwords do not match. Please re-enter.');
+            pwd.value = '';
+            cpwd.value = '';
+            e.preventDefault();
+            return;
+        }
+        // basic length check
+        if (pwd.value.length < 6) {
+            alert('Password should be at least 6 characters long.');
+            e.preventDefault();
+            return;
+        }
+    });
+    </script>
+
+</div>
+
+</body>
+</html>
